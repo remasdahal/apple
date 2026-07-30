@@ -1,0 +1,274 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mira Adventure</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth-locked">
+    <section id="loginScreen" class="login-screen">
+      <form id="loginForm" class="login-card">
+        <div class="login-logo">M</div>
+        <h1>Mira Adventure</h1>
+        <p>Sign in to continue</p>
+        <input id="loginUser" autocomplete="username" placeholder="Username" required />
+        <input id="loginPassword" autocomplete="current-password" placeholder="Password" type="password" required />
+        <button type="submit">Login</button>
+        <span id="loginError" class="login-error"></span>
+      </form>
+    </section>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>Mira Adventure</h1>
+          <p>Management App</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav active" data-page="dashboard">Dashboard</button>
+        <button class="nav" data-page="companies">Companies</button>
+        <button class="nav" data-page="monthly">Monthly Parking</button>
+        <button class="nav" data-page="daily">Daily Entry & Expenditure</button>
+        <button class="nav" data-page="billing">Billing</button>
+      </nav>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="today"></p>
+        </div>
+        <div class="header-actions">
+          <button id="pdfBtn" class="primary-small">Save PDF / Print</button>
+          <button id="backupBtn" class="primary-small">Backup Data</button>
+          <label class="ghost file-button">
+            Restore
+            <input id="restoreInput" type="file" accept=".json" />
+          </label>
+          <button id="resetBtn" class="ghost">Reset Sample Data</button>
+          <button id="logoutBtn" class="ghost">Logout</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page active">
+        <div class="stats">
+          <article>
+            <span>Total Monthly Vehicles</span>
+            <strong id="totalMonthly">0</strong>
+          </article>
+          <article>
+            <span>Daily Parked Vehicles</span>
+            <strong id="dailyVehicles">0</strong>
+          </article>
+          <article>
+            <span>Monthly Revenue</span>
+            <strong id="monthlyRevenue">Rs. 0</strong>
+          </article>
+          <article>
+            <span>Pending Payments</span>
+            <strong id="pendingPayments">Rs. 0</strong>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <h3>Today at a Glance</h3>
+            <div id="todaySummary" class="insight-grid"></div>
+          </div>
+          <div class="panel">
+            <h3>Needs Attention</h3>
+            <div id="attentionSummary" class="insight-list"></div>
+          </div>
+          <div class="panel">
+            <h3>Latest Bills</h3>
+            <div id="recentBills"></div>
+          </div>
+          <div class="panel">
+            <h3>Recent Daily Entries</h3>
+            <div id="recentDaily"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="companies" class="page">
+        <div class="grid">
+          <form id="companyForm" class="panel form">
+            <h3>Add Company Record</h3>
+            <input name="particular" placeholder="Company / particular" required />
+            <textarea name="vehicles" placeholder="Vehicle numbers, one per line"></textarea>
+            <input name="billNumber" placeholder="Bill number" />
+            <input name="date" type="date" required />
+            <input name="monthOfPayment" type="month" required />
+            <input name="totalAmount" type="number" placeholder="Total amount" min="0" />
+            <select name="status">
+              <option>Paid</option>
+              <option selected>Unpaid</option>
+            </select>
+            <input name="dateOfPayment" type="date" />
+            <input name="fileNumber" placeholder="File number" />
+            <button type="submit">Save Company Record</button>
+          </form>
+
+          <div class="panel">
+            <div class="toolbar">
+              <h3>Company Month Records</h3>
+              <input id="companySearch" placeholder="Search particular, bill, file" />
+            </div>
+            <div id="companyTable"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="monthly" class="page">
+        <div class="grid">
+          <form id="monthlyForm" class="panel form">
+            <h3 id="monthlyFormTitle">Add Monthly Company</h3>
+            <input name="company" placeholder="Company name" required />
+            <input name="owner" placeholder="Owner name" required />
+            <input name="address" placeholder="Address" />
+            <input name="contact" placeholder="Contact number" />
+            <div class="line-items-head">
+              <strong>Vehicles</strong>
+              <button id="addMonthlyVehicle" class="ghost mini" type="button">Add Vehicle</button>
+            </div>
+            <div id="monthlyItems" class="line-items"></div>
+            <input name="due" type="date" required />
+            <select name="status">
+              <option>Paid</option>
+              <option selected>Unpaid</option>
+            </select>
+            <textarea name="notes" placeholder="Notes"></textarea>
+            <div class="form-actions">
+              <button type="submit">Save Monthly Company</button>
+              <button id="cancelMonthlyEdit" class="ghost" type="button">Cancel Edit</button>
+            </div>
+          </form>
+
+          <div class="panel">
+            <div class="toolbar">
+              <h3>Monthly Companies</h3>
+              <input id="monthlySearch" placeholder="Search vehicle or company" />
+            </div>
+            <div id="monthlyTable"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="daily" class="page">
+        <div class="daily-combined-grid">
+          <form id="dailyForm" class="panel form">
+            <h3>Add Daily Entry</h3>
+            <input name="date" type="date" required />
+            <input name="vehicle" placeholder="Vehicle number" required />
+            <select name="type">
+              <option>Bus</option>
+              <option>Coster</option>
+              <option>Hiace</option>
+              <option>Higer</option>
+              <option selected>Car</option>
+            </select>
+            <input name="entry" type="time" required />
+            <input name="exit" type="time" />
+            <input name="amount" type="number" placeholder="Amount" required />
+            <textarea name="notes" placeholder="Notes"></textarea>
+            <button type="submit">Save Daily Entry</button>
+          </form>
+
+          <form id="expenseForm" class="panel form">
+            <h3>Add Daily Expenditure</h3>
+            <input name="date" type="date" required />
+            <input name="particular" placeholder="Particular" required />
+            <input name="debit" type="number" placeholder="Debit" min="0" />
+            <input name="credit" type="number" placeholder="Credit" min="0" />
+            <textarea name="review" placeholder="Review / remarks"></textarea>
+            <button type="submit">Save Expenditure</button>
+          </form>
+
+          <div class="panel">
+            <div class="toolbar">
+              <h3>Daily Entries</h3>
+              <input id="dailySearch" placeholder="Search vehicle" />
+            </div>
+            <div id="dailyTable"></div>
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <h3>Daily Expenditure Records</h3>
+              <input id="expenseSearch" placeholder="Search particular or date" />
+            </div>
+            <div class="balance-row">
+              <span>Total Debit: <strong id="totalDebit">Rs. 0</strong></span>
+              <span>Total Credit: <strong id="totalCredit">Rs. 0</strong></span>
+              <span>Balance: <strong id="expenseBalance">Rs. 0</strong></span>
+            </div>
+            <div id="expenseTable"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="billing" class="page">
+        <div class="grid billing-grid">
+          <form id="billingForm" class="panel form">
+            <h3 id="billingFormTitle">Create Bill</h3>
+            <input name="invoice" placeholder="Bill / invoice number" required />
+            <input name="companyName" placeholder="Company / name" required />
+            <input name="address" placeholder="Address" />
+            <input name="contact" placeholder="Contact / email" />
+            <input name="pan" placeholder="PAN number" value="621267176" />
+            <input name="billDate" type="date" required />
+            <input name="paymentMonth" type="month" required />
+            <select name="nepaliMonth" required>
+              <option>Baisakh</option>
+              <option>Jestha</option>
+              <option>Ashadh</option>
+              <option>Shrawan</option>
+              <option>Bhadra</option>
+              <option>Ashoj</option>
+              <option>Kartik</option>
+              <option>Mangsir</option>
+              <option>Poush</option>
+              <option>Magh</option>
+              <option>Falgun</option>
+              <option>Chaitra</option>
+            </select>
+            <button class="save-nepali" type="submit">Save Bill</button>
+            <div class="line-items-head">
+              <strong>Particular / Vehicles</strong>
+              <button id="addBillingVehicle" class="ghost mini" type="button">Add Vehicle</button>
+            </div>
+            <div id="billingItems" class="line-items"></div>
+            <input name="discount" type="number" placeholder="Discount" min="0" value="0" />
+            <select name="status">
+              <option>Paid</option>
+              <option selected>Unpaid</option>
+            </select>
+            <input name="approvedBy" placeholder="Approved by" />
+            <input name="generatedBy" placeholder="Bill generated by" value="Remas Dahal" />
+            <textarea name="note" placeholder="Note">Payment is due within the first 5 days of each month.</textarea>
+            <div class="form-actions">
+              <button type="submit">Save Bill</button>
+              <button id="cancelBillingEdit" class="ghost" type="button">Cancel Edit</button>
+            </div>
+          </form>
+
+          <div class="panel">
+            <div class="toolbar">
+              <h3>Billing Records</h3>
+              <input id="billingSearch" placeholder="Search bill, name, vehicle" />
+            </div>
+            <div id="billingTable"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
